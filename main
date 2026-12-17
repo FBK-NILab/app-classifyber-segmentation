@@ -28,6 +28,9 @@ tractogram=`jq -r '.tractogram_static' config.json`
 cp $tractogram tractogram.tck
 singularity exec -e docker://brainlife/mcr:r2019a ./compiled/main
 
+# list every bundle in tcks.json as <name>.tck with its streamline count (neuro/tcks format)
+singularity exec -e docker://brainlife/dipy:1.1.1 python3 ./fix_tcks_json.py output
+
 if [ -z "$(ls -A -- "output")" ]; then    
 	echo "Conversion to tcks failed."
 	exit 1
